@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <title>Media Host — GitHub Storage</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#"><span class="brand-icon">M</span><span>Media<span class="accent">Host</span><small>GITHUB STORAGE</small></span></a>
+  <span class="status"><i></i> Armazenamento GitHub</span>
+</header>
+<main>
+  <section class="intro">
+    <span class="eyebrow">O TEU ESPAÇO DE FICHEIROS</span>
+    <h1>Os teus ficheiros.<br><span class="gradient">Os teus links.</span></h1>
+    <p>Envia imagens e vídeos para o teu repositório e obtém URLs públicas para usar nos teus sites e aplicações.</p>
+  </section>
+
+  <section class="panel settings">
+    <div class="section-head"><div><span class="step">01</span><h2>Ligar repositório</h2></div><span class="hint">Configuração</span></div>
+    <div class="fields two">
+      <label>Utilizador / organização<input id="owner" placeholder="ex.: agostinhomucunda" autocomplete="off"></label>
+      <label>Nome do repositório<input id="repo" placeholder="ex.: media-host" autocomplete="off"></label>
+    </div>
+    <div class="fields">
+      <label>Token pessoal do GitHub
+        <input id="token" type="password" placeholder="github_pat_..." autocomplete="off">
+      </label>
+      <p class="help">Cria um Fine-grained token com acesso apenas ao teu repositório e permissão <b>Contents: Read and write</b>. O token não é guardado nem enviado para outro servidor; é usado pelo navegador para chamar a API do GitHub.</p>
+    </div>
+    <div class="actions">
+      <button id="connect" class="btn primary">Verificar ligação</button>
+      <span id="connection" class="connection">Ainda não ligado</span>
+    </div>
+  </section>
+
+  <section class="panel upload-panel">
+    <div class="section-head"><div><span class="step">02</span><h2>Enviar ficheiros</h2></div><span class="hint">PNG · JPG · WEBP · GIF · MP4 · WEBM</span></div>
+    <label class="dropzone" id="dropzone" for="fileInput">
+      <input id="fileInput" type="file" accept="image/png,image/jpeg,image/webp,image/gif,video/mp4,video/webm" multiple>
+      <span class="upload-icon">↑</span>
+      <strong>Escolhe os ficheiros ou arrasta-os para aqui</strong>
+      <span>Imagens e vídeos até 20 MB por ficheiro</span>
+    </label>
+    <div id="selected" class="selected hidden"></div>
+    <div class="actions">
+      <button id="upload" class="btn primary" disabled>Enviar para o GitHub</button>
+      <span id="uploadStatus" class="connection"></span>
+    </div>
+    <p class="help">Os ficheiros serão publicados na pasta <code>uploads/</code> do teu repositório. O GitHub Pages pode demorar alguns minutos a atualizar.</p>
+  </section>
+
+  <section class="panel">
+    <div class="section-head"><div><span class="step">03</span><h2>Links publicados</h2></div><button id="refresh" class="btn secondary">Atualizar lista</button></div>
+    <div id="files" class="file-list"><div class="empty">Liga o repositório e atualiza para ver os ficheiros publicados.</div></div>
+  </section>
+  <footer>Media Host · Alojamento estático com GitHub Pages e GitHub API</footer>
+</main>
+<div id="toast" class="toast" role="status"></div>
+<script src="script.js"></script>
+</body>
+</html>
